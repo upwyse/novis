@@ -457,3 +457,9 @@ p{margin:0}
   .firma .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px}
   .firma .mosaico .foto:first-of-type{grid-column:1 / -1}
 }
+
+/* Sectores: el enlace va siempre debajo del título */
+.sector .pie-sector{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+.sector .fl{opacity:1;transform:none;font-size:14px;font-weight:600;color:var(--fucsia-claro);white-space:normal;transition:color .3s,letter-spacing .4s var(--curva)}
+.sector:hover .fl{color:#fff;letter-spacing:.02em}
+.sector:hover h3{transform:none}
