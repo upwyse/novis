@@ -359,6 +359,11 @@ p{margin:0}
   .principio{min-height:140px}
   .portada-pagina .contenedor{padding-top:120px;padding-bottom:48px}
 }
+/* Íconos de las cifras: se dibujan al aparecer */
+.cifra .ico{display:block;width:40px;height:40px;margin-bottom:22px;transition:transform .45s var(--curva)}
+.cifra:hover .ico{transform:translateY(-4px)}
+.con-movimiento .cifra .ico *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--curva) .15s}
+.con-movimiento .cifra.visible .ico *{stroke-dashoffset:0}
 .barra-rapida{display:none}
 
 /* Sin movimiento si el sistema lo pide */
