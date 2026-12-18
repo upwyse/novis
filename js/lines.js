@@ -67,7 +67,13 @@
     this.pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
     var count = parseInt(canvas.getAttribute('data-ribbons') || '2', 10);
     this.variant = canvas.getAttribute('data-variant') || 'hero';
-    if (this.variant === 'footer') {
+    if (this.variant === 'suave') {
+      // Fondo claro: líneas tenues que recorren toda la sección
+      this.ribbons = [
+        new Ribbon({ lines: 44, y: 0.55, amp: 0.22, width: 0.42, freq: 0.5, twist: 0.45, speed: 0.12, phase: 0.6, alpha: 0.2 }),
+        new Ribbon({ lines: 30, y: 0.4, amp: 0.18, width: 0.3, freq: 0.4, twist: 0.7, speed: 0.09, phase: 2.8, alpha: 0.12 })
+      ].slice(0, count);
+    } else if (this.variant === 'footer') {
       this.ribbons = [
         new Ribbon({ lines: 54, y: 0.6, amp: 0.16, width: 0.36, freq: 0.6, twist: 0.5, speed: 0.18, phase: 1.2, alpha: 0.9 }),
         new Ribbon({ lines: 36, y: 0.48, amp: 0.1, width: 0.24, freq: 0.45, twist: 0.7, speed: 0.12, phase: 3.6, alpha: 0.4 })
@@ -135,12 +141,13 @@
   Scene.prototype.draw = function (time) {
     var ctx = this.ctx;
     ctx.clearRect(0, 0, this.w, this.h);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = this.variant === 'suave' ? 'source-over' : 'lighter';
     for (var i = 0; i < this.ribbons.length; i++) {
       this.ribbons[i].draw(ctx, this.w, this.h, time, this.pointer);
     }
     ctx.globalCompositeOperation = 'source-over';
     // Velo para que el texto se lea: desde la izquierda en escritorio, desde abajo en móvil
+    if (this.variant === 'suave') return;
     var g;
     if (this.variant === 'footer') {
       g = ctx.createLinearGradient(0, 0, 0, this.h);
