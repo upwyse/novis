@@ -448,3 +448,20 @@ p{margin:0}
 .sector .fl{opacity:1;transform:none;font-size:14px;font-weight:600;color:var(--fucsia-claro);white-space:normal;transition:color .3s,letter-spacing .4s var(--curva)}
 .sector:hover .fl{color:#fff;letter-spacing:.02em}
 .sector:hover h3{transform:none}
+
+/* Novedades: filtros y paginación */
+.filtros{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:20px 24px;align-items:end;margin-bottom:20px}
+.filtros .campo input,.filtros .campo select{height:50px}
+.filtros .btn{min-height:50px}
+.resultados{font-size:14px;color:var(--gris);margin-bottom:32px}
+.noticia[hidden]{display:none}
+.foto-vacia{background:var(--negro)}
+.sin-resultados{font-family:var(--titulos);font-size:22px;padding:40px 0}
+.paginacion{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:56px;flex-wrap:wrap}
+.paginacion .numeros{display:flex;gap:6px;flex-wrap:wrap}
+.paginacion button{min-width:46px;height:46px;padding:0 14px;border:1px solid var(--linea);background:#fff;color:var(--negro);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.paginacion button:hover:not(:disabled){background:var(--negro);color:#fff;border-color:var(--negro)}
+.paginacion button.actual{background:var(--fucsia);border-color:var(--fucsia);color:#fff}
+.paginacion button:disabled{opacity:.35;cursor:default}
+@media (max-width:1080px){.filtros{grid-template-columns:1fr 1fr}.filtro-buscar{grid-column:1/-1}}
+@media (max-width:680px){.filtros{grid-template-columns:1fr}.filtros .btn{width:100%}.paginacion{gap:10px}.paginacion>button{flex:1 1 40%}}
