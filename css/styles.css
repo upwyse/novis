@@ -281,10 +281,10 @@ p{margin:0}
 .principios{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #2E2E33;border-left:1px solid #2E2E33}
 .principio{position:relative;padding:32px 24px 40px;border-right:1px solid #2E2E33;border-bottom:1px solid #2E2E33;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
 .principio::before{content:"";position:absolute;inset:0;background:var(--fucsia);transform:translateY(101%);transition:transform .5s var(--curva);z-index:-1}
-.principio span{font-size:14px;font-weight:600;color:var(--fucsia-claro);transition:color .3s}
+.principio .ico{color:var(--fucsia-claro);transition:color .3s,transform .5s var(--curva)}
 .principio h3{font-size:22px;line-height:1.2;color:#fff;transition:transform .5s var(--curva)}
 .principio:hover::before{transform:none}
-.principio:hover span{color:#fff}
+.principio:hover .ico{color:#fff;transform:scale(1.12) rotate(-4deg)}
 .principio:hover h3{transform:translateY(-6px)}
 
 /* Galería */
