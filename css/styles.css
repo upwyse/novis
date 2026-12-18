@@ -47,7 +47,7 @@ p{margin:0}
 .btn:hover::before{transform:scaleX(1)}
 .btn .fl{display:inline-block;transition:transform .35s var(--curva)}
 .btn:hover .fl{transform:translateX(5px)}
-.btn-negro{background:var(--negro);color:#fff}.btn-negro::before{background:var(--fucsia)}
+.btn-negro{background:var(--negro);color:#fff;border-color:transparent}.btn-negro::before{background:#fff}.btn-negro:hover{color:var(--negro);border-color:transparent}
 .btn-blanco{background:#fff;color:var(--negro)}.btn-blanco::before{background:var(--fucsia)}.btn-blanco:hover{color:#fff}
 .btn-borde{border-color:rgba(255,255,255,.7);color:#fff}.btn-borde::before{background:#fff}.btn-borde:hover{color:var(--negro);border-color:#fff}
 .btn-fucsia{background:var(--fucsia);color:#fff}.btn-fucsia::before{background:var(--negro)}
@@ -433,3 +433,27 @@ p{margin:0}
 .articulo figure{margin:0 0 28px;max-width:100%}
 .articulo .tabla{max-width:100%}
 .articulo{overflow-x:clip}
+
+/* Encabezados de sección: título arriba, descripción debajo, centrados */
+.cabeza,.cabeza-larga{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;max-width:840px;margin:0 auto 56px}
+.cabeza p{max-width:680px;margin:0 auto}
+.cabeza .lead{max-width:820px !important}
+.cabeza .enlace{margin-left:6px}
+.columnas-texto{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;max-width:840px}
+.columnas-texto p{max-width:720px;margin-left:auto;margin-right:auto}
+.cta-pagina .contenedor{flex-direction:column;justify-content:center;text-align:center}
+
+/* Sección Nosotros y Contáctanos también centradas: título, descripción y luego imágenes o formulario */
+.firma .contenedor,.firma .contacto-pagina{display:flex;flex-direction:column;align-items:center;gap:56px}
+.firma .texto{align-items:center;text-align:center;max-width:840px}
+.firma .texto p{max-width:720px}
+.firma .texto .acciones{justify-content:center}
+.firma .mosaico{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:380px}
+.firma .mosaico .foto:first-of-type{grid-row:auto}
+.contacto-lista{align-items:center}
+.contacto-lista a{border-bottom:0;padding:8px 0}
+.firma .contacto-pagina .bloque-form{width:100%;max-width:900px}
+@media (max-width:680px){
+  .firma .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px}
+  .firma .mosaico .foto:first-of-type{grid-column:1 / -1}
+}
