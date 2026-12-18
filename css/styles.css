@@ -465,3 +465,5 @@ p{margin:0}
 .paginacion button:disabled{opacity:.35;cursor:default}
 @media (max-width:1080px){.filtros{grid-template-columns:1fr 1fr}.filtro-buscar{grid-column:1/-1}}
 @media (max-width:680px){.filtros{grid-template-columns:1fr}.filtros .btn{width:100%}.paginacion{gap:10px}.paginacion>button{flex:1 1 40%}}
+.intro-sectores{margin-bottom:0}
+.intro-sectores h2{max-width:900px}
