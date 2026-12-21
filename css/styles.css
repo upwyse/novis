@@ -590,3 +590,15 @@ p{margin:0}
 .perfil-foto:hover img{transform:scale(1.02)}
 .equipo-lista .persona .foto{aspect-ratio:4/5;height:auto}
 .equipo-lista .persona .foto img{position:absolute;inset:0}
+
+/* ---- Tarjetas negras del equipo (foto recortada, mismo encuadre) ---- */
+.equipo-lista .grid-equipo-completo{gap:24px 20px}
+.equipo-lista .persona{background:linear-gradient(180deg,#151517 0%,#0b0b0c 100%);border:1px solid rgba(255,255,255,.09);gap:0;padding-bottom:20px;transition:border-color .4s,transform .5s var(--curva)}
+.equipo-lista .persona .foto{aspect-ratio:4/5;margin:0 0 18px;overflow:hidden;border-bottom:1px solid rgba(229,1,86,.55);background:url(../assets/img/card-lineas.svg) center 12%/100% 60% no-repeat}
+.equipo-lista .persona .foto::before{left:0;right:0;height:75%;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(229,1,86,.32),rgba(229,1,86,0));opacity:.55}
+.equipo-lista .persona .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center bottom}
+.equipo-lista .persona strong{padding:0 18px}
+.equipo-lista .persona:hover{border-color:rgba(229,1,86,.7);transform:translateY(-4px)}
+.equipo-lista .persona:hover .foto{border-color:var(--fucsia)}
+.equipo-lista .persona:hover .foto::before{opacity:1}
+@media (max-width:760px){.equipo-lista .persona strong{padding:0 12px;font-size:16px}.equipo-lista .persona{padding-bottom:14px}}
