@@ -575,3 +575,18 @@ p{margin:0}
   .perfil-nav-centro{display:none}
   .perfil-nav a{font-size:16px}
 }
+
+/* ---- Fotos recortadas sobre fondo en movimiento ---- */
+.equipo-lista>canvas{display:none}
+.equipo-fondo{position:absolute;inset:0;pointer-events:none}
+.equipo-fondo canvas{position:sticky;top:0;display:block;width:100%;height:100vh}
+.equipo-lista .persona .foto{background:none;overflow:visible;position:relative;border-bottom:1px solid rgba(255,255,255,.16);transition:border-color .4s}
+.equipo-lista .persona .foto::before{content:"";position:absolute;left:8%;right:8%;bottom:0;height:70%;background:radial-gradient(closest-side,rgba(229,1,86,.38),rgba(229,1,86,0));opacity:0;transition:opacity .5s var(--curva)}
+.equipo-lista .persona .foto img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:center bottom}
+.equipo-lista .persona:hover .foto{border-color:var(--fucsia)}
+.equipo-lista .persona:hover .foto::before{opacity:1}
+.perfil-foto{overflow:visible;position:relative}
+.perfil-foto img{aspect-ratio:auto;max-height:620px;object-fit:contain;object-position:center bottom;display:block;margin:0 auto;transform-origin:center bottom}
+.perfil-foto:hover img{transform:scale(1.02)}
+.equipo-lista .persona .foto{aspect-ratio:4/5;height:auto}
+.equipo-lista .persona .foto img{position:absolute;inset:0}

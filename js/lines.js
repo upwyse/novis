@@ -73,6 +73,13 @@
         new Ribbon({ lines: 44, y: 0.55, amp: 0.22, width: 0.42, freq: 0.5, twist: 0.45, speed: 0.12, phase: 0.6, alpha: 0.2 }),
         new Ribbon({ lines: 30, y: 0.4, amp: 0.18, width: 0.3, freq: 0.4, twist: 0.7, speed: 0.09, phase: 2.8, alpha: 0.12 })
       ].slice(0, count);
+    } else if (this.variant === 'equipo') {
+      // Página de equipo: tres cintas que cruzan la pantalla y avanzan con el scroll
+      this.ribbons = [
+        new Ribbon({ lines: 56, y: 0.72, amp: 0.12, width: 0.34, freq: 0.55, twist: 0.5, speed: 0.16, phase: 0.4, alpha: 0.85 }),
+        new Ribbon({ lines: 40, y: 0.3, amp: 0.1, width: 0.26, freq: 0.42, twist: 0.75, speed: 0.12, phase: 2.6, alpha: 0.45 }),
+        new Ribbon({ lines: 28, y: 0.52, amp: 0.18, width: 0.18, freq: 0.3, twist: 0.9, speed: 0.09, phase: 4.4, alpha: 0.25 })
+      ].slice(0, count);
     } else if (this.variant === 'footer') {
       this.ribbons = [
         new Ribbon({ lines: 54, y: 0.6, amp: 0.16, width: 0.36, freq: 0.6, twist: 0.5, speed: 0.18, phase: 1.2, alpha: 0.9 }),
@@ -142,6 +149,7 @@
     var ctx = this.ctx;
     ctx.clearRect(0, 0, this.w, this.h);
     ctx.globalCompositeOperation = this.variant === 'suave' ? 'source-over' : 'lighter';
+    if (this.variant === 'equipo') time += (window.scrollY || 0) * 0.0025;
     for (var i = 0; i < this.ribbons.length; i++) {
       this.ribbons[i].draw(ctx, this.w, this.h, time, this.pointer);
     }
@@ -149,7 +157,11 @@
     // Velo para que el texto se lea: desde la izquierda en escritorio, desde abajo en móvil
     if (this.variant === 'suave') return;
     var g;
-    if (this.variant === 'footer') {
+    if (this.variant === 'equipo') {
+      g = ctx.createRadialGradient(this.w / 2, this.h / 2, this.h * 0.1, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.75);
+      g.addColorStop(0, 'rgba(0,0,0,0.1)');
+      g.addColorStop(1, 'rgba(0,0,0,0.45)');
+    } else if (this.variant === 'footer') {
       g = ctx.createLinearGradient(0, 0, 0, this.h);
       g.addColorStop(0, 'rgba(11,11,12,0.7)');
       g.addColorStop(0.4, 'rgba(11,11,12,0.3)');
