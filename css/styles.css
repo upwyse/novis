@@ -50,7 +50,7 @@ p{margin:0}
 .btn-negro{background:var(--negro);color:#fff;border-color:transparent}.btn-negro::before{background:#fff}.btn-negro:hover{color:var(--negro);border-color:transparent}
 .btn-blanco{background:#fff;color:var(--negro)}.btn-blanco::before{background:var(--fucsia)}.btn-blanco:hover{color:#fff}
 .btn-borde{border-color:rgba(255,255,255,.7);color:#fff}.btn-borde::before{background:#fff}.btn-borde:hover{color:var(--negro);border-color:#fff}
-.btn-fucsia{background:var(--fucsia);color:#fff}.btn-fucsia::before{background:var(--negro)}
+.btn-fucsia{background:var(--fucsia);color:#fff;border:0}.btn-fucsia::before{background:var(--negro)}
 .enlace{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:4px;transition:background-size .4s var(--curva),color .3s}
 .enlace:hover{color:var(--fucsia);background-size:0 1.5px}
 .enlace .fl{transition:transform .35s var(--curva)}
