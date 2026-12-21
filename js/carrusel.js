@@ -9,17 +9,24 @@
     var pista = c.querySelector('[data-pista]');
     if (!pista || pista.children.length < 2) return;
 
-    // Una copia decorativa de las tarjetas para que la banda no tenga fin
-    Array.prototype.slice.call(pista.children).forEach(function (el) {
-      var k = el.cloneNode(true);
-      k.removeAttribute('data-reveal');
-      k.setAttribute('aria-hidden', 'true');
-      k.setAttribute('tabindex', '-1');
-      pista.appendChild(k);
-    });
-    var primeraCopia = pista.children[pista.children.length / 2];
+    // Copias decorativas de las tarjetas: las suficientes para cubrir la pantalla y que la banda no tenga fin
+    var originales = Array.prototype.slice.call(pista.children);
+    function copiar() {
+      originales.forEach(function (el) {
+        var k = el.cloneNode(true);
+        k.removeAttribute('data-reveal');
+        k.setAttribute('aria-hidden', 'true');
+        k.setAttribute('tabindex', '-1');
+        pista.appendChild(k);
+      });
+    }
+    copiar();
+    var primeraCopia = pista.children[originales.length];
     var periodo = 0;
-    function medir() { periodo = primeraCopia.offsetLeft - pista.firstElementChild.offsetLeft; }
+    function medir() {
+      periodo = primeraCopia.offsetLeft - pista.firstElementChild.offsetLeft;
+      while (periodo > 0 && pista.scrollWidth < c.clientWidth + periodo + 2) copiar();
+    }
     medir();
     window.addEventListener('resize', medir);
     window.addEventListener('load', medir);
