@@ -1,14 +1,15 @@
-/* Carrusel infinito de servicios: avanza solo a velocidad constante y se detiene
-   mientras el cursor está sobre la sección (o al tocarlo en el celular). */
+/* Banda infinita de servicios: se desliza siempre de forma continua y suave.
+   Al pasar el cursor por una tarjeta frena con suavidad hasta detenerse, y retoma igual al salir. */
 (function () {
-  var VELOCIDAD = 45; // píxeles por segundo
+  var VELOCIDAD = 32;   // píxeles por segundo en marcha
+  var SUAVIDAD = 3.2;   // qué tan rápido acelera o frena (mayor = más rápido)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   document.querySelectorAll('[data-carrusel]').forEach(function (c) {
     var pista = c.querySelector('[data-pista]');
     if (!pista || pista.children.length < 2) return;
 
-    // Una copia decorativa de las tarjetas para que el recorrido no tenga fin
+    // Una copia decorativa de las tarjetas para que la banda no tenga fin
     Array.prototype.slice.call(pista.children).forEach(function (el) {
       var k = el.cloneNode(true);
       k.removeAttribute('data-reveal');
@@ -17,19 +18,40 @@
       pista.appendChild(k);
     });
     var primeraCopia = pista.children[pista.children.length / 2];
-
-    // Recorrido de un ciclo = distancia hasta la primera copia; la duración mantiene la velocidad
-    function medir() {
-      var periodo = primeraCopia.offsetLeft - pista.firstElementChild.offsetLeft;
-      pista.style.setProperty('--periodo', periodo + 'px');
-      pista.style.setProperty('--duracion', (periodo / VELOCIDAD) + 's');
-    }
+    var periodo = 0;
+    function medir() { periodo = primeraCopia.offsetLeft - pista.firstElementChild.offsetLeft; }
     medir();
-    pista.classList.add('en-marcha');
     window.addEventListener('resize', medir);
     window.addEventListener('load', medir);
 
-    // En pantallas táctiles: tocar pausa y volver a tocar reanuda
-    pista.addEventListener('touchstart', function () { pista.classList.toggle('pausado'); }, { passive: true });
+    // Frenar solo sobre una tarjeta (o con el foco del teclado dentro)
+    var detener = false;
+    pista.addEventListener('mouseover', function (e) { detener = !!e.target.closest('.area'); });
+    pista.addEventListener('mouseleave', function () { detener = false; });
+    pista.addEventListener('focusin', function () { detener = true; });
+    pista.addEventListener('focusout', function () { detener = false; });
+    pista.addEventListener('touchstart', function () { detener = true; }, { passive: true });
+    pista.addEventListener('touchend', function () { setTimeout(function () { detener = false; }, 1200); }, { passive: true });
+
+    // Animar solo cuando la sección está en pantalla
+    var visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(c);
+    }
+
+    var x = 0, v = VELOCIDAD, antes = performance.now();
+    function cuadro(ahora) {
+      var dt = Math.min((ahora - antes) / 1000, 0.05);
+      antes = ahora;
+      if (visible && periodo > 0) {
+        var meta = detener ? 0 : VELOCIDAD;
+        v += (meta - v) * (1 - Math.exp(-SUAVIDAD * dt));
+        x -= v * dt;
+        if (x <= -periodo) x += periodo;
+        pista.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      }
+      requestAnimationFrame(cuadro);
+    }
+    requestAnimationFrame(cuadro);
   });
 })();

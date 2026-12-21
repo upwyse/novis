@@ -184,12 +184,9 @@ p{margin:0}
 .sello strong{font-family:var(--titulos);font-size:36px;font-weight:600}
 .sello span{font-size:13px;font-weight:500}
 
-/* Servicios: carrusel infinito que avanza solo y se detiene al pasar el cursor por la sección */
-.carrusel{position:relative;overflow:hidden}
-.areas{display:flex;gap:18px;width:max-content}
-.areas.en-marcha{animation:carrusel var(--duracion,45s) linear infinite}
-#servicios:hover .areas,.areas:focus-within,.areas.pausado{animation-play-state:paused}
-@keyframes carrusel{to{transform:translateX(calc(var(--periodo,50%) * -1))}}
+/* Servicios: banda continua de borde a borde; frena suave al pasar el cursor por una tarjeta */
+.carrusel{position:relative;overflow:hidden;margin-inline:calc(50% - 50vw / var(--zoom,1));-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.areas{display:flex;gap:18px;width:max-content;will-change:transform}
 .area{position:relative;flex:0 0 auto;width:clamp(280px,36vw,520px);height:420px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;padding:26px}
 .area img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--curva)}
 .area::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.88) 10%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.05))}
@@ -450,12 +447,12 @@ p{margin:0}
 /* Monitores grandes: más ancho útil */
 @media (min-width:1800px){
   :root{--ancho:1560px}
-  .area{width:clamp(280px,30vw,640px);height:460px}
+  .area{width:clamp(280px,calc(30vw / var(--zoom,1)),640px);height:460px}
 }
 /* 2K, 4K y 5K: todo el sitio crece en proporción para no verse diminuto */
-@media (min-width:2400px){html{zoom:1.25}}
-@media (min-width:3200px){html{zoom:1.6}}
-@media (min-width:4400px){html{zoom:2.1}}
+@media (min-width:2400px){html{zoom:1.25;--zoom:1.25}}
+@media (min-width:3200px){html{zoom:1.6;--zoom:1.6}}
+@media (min-width:4400px){html{zoom:2.1;--zoom:2.1}}
 
 /* Tableta */
 @media (max-width:1080px){
