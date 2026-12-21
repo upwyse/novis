@@ -615,3 +615,20 @@ p{margin:0}
 #equipo .persona:hover .foto img{transform:scale(1.05)}
 #equipo .persona:hover strong{color:var(--fucsia-claro)}
 @media (max-width:760px){#equipo .persona strong{padding:0 14px;font-size:17px}#equipo .persona{padding-bottom:16px}}
+
+/* ---- Carrusel horizontal de servicios (home) ---- */
+.carrusel{position:relative}
+.carrusel .areas{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.carrusel .areas::-webkit-scrollbar{display:none}
+.carrusel .areas.arrastrando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.carrusel .areas.arrastrando .area{pointer-events:none}
+.carrusel .area{flex:0 0 calc((100% - 36px) / 2.35);height:540px;scroll-snap-align:start}
+.carrusel .area img{-webkit-user-drag:none;user-select:none}
+.carrusel-controles{display:flex;align-items:center;gap:12px;margin-top:28px}
+.carrusel-barra{flex:1;height:2px;background:var(--linea);position:relative;overflow:hidden;margin-right:12px}
+.carrusel-barra span{position:absolute;left:0;top:0;bottom:0;background:var(--fucsia);width:40%;transition:transform .3s var(--curva),width .3s}
+.carrusel-btn{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--negro);background:transparent;color:var(--negro);font-size:20px;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+.carrusel-btn:hover:not(:disabled){background:var(--negro);color:#fff}
+.carrusel-btn:disabled{opacity:.3;cursor:default}
+@media (max-width:1080px){.carrusel .area{flex-basis:calc((100% - 18px) / 1.6)}}
+@media (max-width:760px){.carrusel .areas{gap:12px}.carrusel .area{flex-basis:84%;height:400px}.carrusel-btn{width:46px;height:46px}}
