@@ -17,8 +17,9 @@
       var p = max > 0 ? pista.scrollLeft / max : 0;
       var vis = pista.scrollWidth ? pista.clientWidth / pista.scrollWidth : 1;
       if (barra) {
-        barra.style.width = (vis * 100) + '%';
-        barra.style.transform = 'translateX(' + (p * (1 / vis - 1) * 100) + '%)';
+        // El tamaño y la posición de la barra se pasan como variables CSS
+        barra.style.setProperty('--visible', (vis * 100) + '%');
+        barra.style.setProperty('--avance', (p * (1 / vis - 1) * 100) + '%');
       }
       if (prev) prev.disabled = pista.scrollLeft <= 2;
       if (next) next.disabled = pista.scrollLeft >= max - 2;

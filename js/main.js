@@ -10,14 +10,14 @@
     panel.classList.add('abierto');
     panel.removeAttribute('aria-hidden');
     abrir.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('menu-abierto');
     cerrar.focus();
   }
   function cerrarMenu() {
     panel.classList.remove('abierto');
     panel.setAttribute('aria-hidden', 'true');
     abrir.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('menu-abierto');
     abrir.focus();
   }
 
