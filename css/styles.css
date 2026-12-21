@@ -522,3 +522,4 @@ p{margin:0}
   .mas-nosotros{min-height:340px}
   .mas-nosotros .btn{width:100%}
 }
+.equipo-intro .texto h2{font-size:clamp(26px,2.4vw,34px);line-height:1.25;max-width:560px}
